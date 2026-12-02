@@ -90,6 +90,19 @@ tanke/
 └── LICENSE
 ```
 
+## Descargas
+
+Los ejecutables listos para usar están en **[Releases](https://github.com/moltenisoy/tanke/releases/latest)**:
+
+| Archivo | Plataforma | Requisitos |
+|---|---|---|
+| `Tanke.exe` | Windows 10/11 x64 | Ninguno (autocontenido) |
+| `Tanke.apk` | Android 8.0 o superior | Permitir instalar desde esta fuente |
+
+> El APK de la release está firmado con la clave *debug*: sirve para uso personal, no para
+> publicar en Google Play. Para distribuir de verdad, firmalo con tu propia clave
+> ([`docs/COMPILAR.md`](docs/COMPILAR.md)).
+
 ## Compilar
 
 Resumen (instrucciones completas en [`docs/COMPILAR.md`](docs/COMPILAR.md)):
