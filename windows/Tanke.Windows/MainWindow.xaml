@@ -1,0 +1,162 @@
+<Window x:Class="Tanke.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tanke · Transferencia local" Height="760" Width="1120"
+        MinHeight="680" MinWidth="980" WindowStartupLocation="CenterScreen"
+        Background="#F4F6FA" FontFamily="Segoe UI" Foreground="#172033">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Ink" Color="#172033" />
+        <SolidColorBrush x:Key="Muted" Color="#68758B" />
+        <SolidColorBrush x:Key="Accent" Color="#2F6FED" />
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="16,11" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#E9EEF8" />
+            <Setter Property="Foreground" Value="#24334D" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.84" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.5" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Background" Value="#F7F9FC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#E7ECF4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#EAF1FF" /><Setter TargetName="ItemBorder" Property="BorderBrush" Value="#AFC8FF" /></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemBorder" Property="BorderBrush" Value="#AFC8FF" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="22" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="48" Height="48" CornerRadius="15" Background="#2F6FED" VerticalAlignment="Center">
+                    <TextBlock Text="T" Foreground="White" FontSize="27" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Tanke" FontSize="25" FontWeight="Bold" />
+                    <TextBlock Text="Envía y recibe en tu red Wi-Fi" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#E8F7EF" CornerRadius="18" Padding="12,8">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Fill="#1FA56A" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="En esta red" FontWeight="SemiBold" Foreground="#18794E" FontSize="12" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.12*" /><ColumnDefinition Width="22" /><ColumnDefinition Width="0.88*" /></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" CornerRadius="18" Padding="24" BorderBrush="#E7ECF4" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="Enviar archivos" FontSize="20" FontWeight="Bold" />
+                        <TextBlock Text="Elige un móvil de la lista y selecciona lo que quieres enviar." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,5,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,20,0,14">
+                        <Button x:Name="ChooseFilesButton" Content="Elegir archivos" Background="#2F6FED" Foreground="White" />
+                        <Button x:Name="ChooseFolderButton" Content="Elegir carpeta" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <Border x:Name="DropZone" Grid.Row="2" Background="#F7F9FC" BorderBrush="#AFC8FF" BorderThickness="1.5" CornerRadius="14" AllowDrop="True">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                            <Border Width="54" Height="54" CornerRadius="17" Background="#EAF1FF" HorizontalAlignment="Center">
+                                <TextBlock Text="↥" FontSize="31" Foreground="#2F6FED" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="Arrastra aquí archivos o carpetas" FontWeight="SemiBold" FontSize="15" HorizontalAlignment="Center" Margin="0,13,0,4" />
+                            <TextBlock Text="Las carpetas se conservan al transferirlas." Foreground="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Grid.Row="3" Margin="0,15,0,0">
+                        <ProgressBar x:Name="TransferProgress" Height="6" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" IsIndeterminate="True" />
+                        <TextBlock x:Name="TransferStatusText" Text="Selecciona un dispositivo para comenzar." TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,10,0,0" />
+                    </StackPanel>
+                    <Border Grid.Row="4" Background="#F3F6FB" CornerRadius="10" Padding="12" Margin="0,15,0,0">
+                        <TextBlock Text="Tanke transfiere directamente entre dispositivos conectados al mismo Wi-Fi." FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Background="White" CornerRadius="18" Padding="22" BorderBrush="#E7ECF4" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,13">
+                        <StackPanel>
+                            <TextBlock Text="Dispositivos" FontSize="20" FontWeight="Bold" />
+                            <TextBlock Text="Visibles en la misma red Wi-Fi" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Button x:Name="RefreshButton" Content="Actualizar" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="12,8" FontSize="12" />
+                    </Grid>
+                    <ListBox x:Name="DevicesList" Grid.Row="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="34" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <Border Width="30" Height="30" CornerRadius="10" Background="#EAF1FF" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Icon}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{Binding Address}" Foreground="#718099" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="●" Foreground="#1FA56A" FontSize="10" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="EmptyDevicesText" Grid.Row="1" Text="Buscando dispositivos…" Foreground="{StaticResource Muted}" FontSize="12" TextAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+                    <Border Grid.Row="2" Height="1" Background="#E9EDF4" Margin="0,15,0,15" />
+                    <StackPanel Grid.Row="3">
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Carpeta de recepción" FontWeight="Bold" FontSize="14" />
+                                <TextBlock Text="Aquí se guardarán los elementos recibidos." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Button x:Name="BrowseReceiveButton" Content="Cambiar" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="12,8" FontSize="12" />
+                        </Grid>
+                        <TextBlock x:Name="ReceivePathText" Text="" Foreground="#42516B" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                    <Border Grid.Row="4" Background="#F3F6FB" CornerRadius="10" Padding="11" Margin="0,15,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✓" Foreground="#168452" FontWeight="Bold" Margin="0,0,8,0" />
+                            <TextBlock Text="Recepción activa mientras la app está abierta" Foreground="#4C5C75" FontSize="11" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="3" Text="Las transferencias se realizan dentro de tu red local." Foreground="#8A96AA" FontSize="11" HorizontalAlignment="Center" Margin="0,14,0,0" />
+    </Grid>
+</Window>

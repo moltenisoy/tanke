@@ -1,0 +1,29 @@
+# Normaliza saltos de línea en el repositorio y evita diffs falsos entre
+# Windows (CRLF) y Linux/macOS (LF).
+* text=auto
+
+# Código y configuración: LF en el repositorio.
+*.cs       text diff=csharp
+*.xaml     text
+*.csproj   text
+*.kts      text
+*.kt       text
+*.xml      text
+*.md       text
+*.json     text
+*.props    text
+*.targets  text
+
+# Scripts de Gradle: LF obligatorio (un CRLF rompe el arranque en Unix).
+gradlew    text eol=lf
+gradlew.bat text eol=crlf
+*.bat      text eol=crlf
+*.ps1      text eol=crlf
+
+# Binarios
+*.apk      binary
+*.exe      binary
+*.pdb      binary
+*.jar      binary
+*.png      binary
+*.ico      binary
